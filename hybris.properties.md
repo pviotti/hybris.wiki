@@ -1,4 +1,3 @@
-
 This page lists and explains the various configuration options available in ``hybris.properties``.  
 
 Property | Type | Meaning
@@ -18,3 +17,5 @@ Property | Type | Meaning
 ``hybris.kvs.root``| string| clouds Hybris' root container (automatically created if it doesn't exist)
 ``hybris.kvs.latencytestonstartup``| boolean ("false" or "true")| enables latency tests and ranking on startup
 ``hybris.kvs.accountsfile``| string (e.g. "accounts.properties")| clouds accounts settings file
+``hybris.erasurecoding``| boolean ("false" or "true")| enables erasure coding support (instead of replication)
+``hybris.erasurecoding.k``| integer| erasure coding *data* devices (see [Jerasure documentation](http://web.eecs.utk.edu/~plank/plank/papers/CS-08-627.pdf)) - coding devices are equal to ``hybris.f``
