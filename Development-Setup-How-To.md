@@ -22,10 +22,10 @@ After having downloaded and installed the tools and Eclipse plugins listed above
  3. right click on the project -> ```Configure``` -> ```Convert to Maven project```
 
 
-## Zookeeper
+## ZooKeeper
 
-Although having Zookeeper running is not required by the unit tests included in the source code (thanks to the [Apache Curator Test Server](http://curator.incubator.apache.org/utilities.html)), at some point you'll may want having it installed on your machine anyway.  
-To do so, you have to download the Zookeeper distribution from [its website](http://zookeeper.apache.org/releases.html) and follow [this](http://zookeeper.apache.org/doc/trunk/zookeeperStarted.html) brief tutorial to set a basic configuration and start it locally. 
+Although having ZooKeeper running is not required by the unit tests included in the source code (thanks to the [Apache Curator Test Server](http://curator.incubator.apache.org/utilities.html)), at some point you'll may want having it installed on your machine anyway.  
+To do so, you have to download the ZooKeeper distribution from [its website](http://zookeeper.apache.org/releases.html) and follow [this](http://zookeeper.apache.org/doc/trunk/zookeeperStarted.html) brief tutorial to set a basic configuration and start it locally. 
 
 
 ## Configuration setup
@@ -46,6 +46,15 @@ Otherwise, for test sake, you may just want to use the *transient* fake in-memor
 Hopefully, at this point you should have a compiling copy of Hybris code along with your desired configuration.  
 To try Hybris run the simple command line interface testing client contained in ``fr.eurecom.hybris.test.HybrisTestCli``.  
 With this client you'll be able to issue few commands that will let you store, delete, retrieve and list data on Hybris.
+
+## Erasure coding support
+
+Erasure coding support is provided thanks to the [jerasure](http://web.eecs.utk.edu/~plank/plank/papers/CS-08-627.html) library and its [JNI bindings](https://github.com/jvandertil/Jerasure).  
+In the erasure coding parlance, *k* devices (clouds) are used for storing data blocks, while *m* are used instead for coding information. The original data is reconstructed using any *k* of the *(k+m)* stored blocks, so *m* devices (clouds) are allowed to fail. The size of the block stored in each cloud is about the original size divided by *k*.  
+*k* and *m* can be set respectively as ``hybris.erasurecoding.k`` and ``hybris.f``.  
+To run Hybris with erasure coding support you should set as ``true`` the ``hybris.erasurecoding`` property and make sure that the jerasure library is compiled and linked to the project. For compiling the jerasure library shipped with Hybris just issue ``make`` from command line on the project root. For linking it to the project you must do one of the following:
+ * set ``LD_LIBRARY_PATH=/path/to/jerasure/native/libs/`` (In Eclipse: ``Run Configuration..`` -> ``Environment`` tab)
+ * or install both libraries (jerasure and jerasure.jni) into standard libs directories.
 
 
 ## Git and Maven guides
