@@ -3,7 +3,7 @@ This document will guide you through each step required for having Hybris code s
 
 ## Development tools
 
-Hybris is developed in [Java](http://www.oracle.com/technetwork/java/javase/downloads/index.html) 7 using [Eclipse](http://www.eclipse.org/) IDE.  
+Hybris is developed in [Java](http://www.oracle.com/technetwork/java/javase/downloads/index.html) 8 using [Eclipse](http://www.eclipse.org/) IDE.  
 We used [Maven](https://maven.apache.org/) 3 as building tool and [Git](http://git-scm.com/) 1.8 for source version control.  
 Provided that you have installed all the tools mentioned above, you'll may still want to use the following Eclipse plugins: [Egit][2] and [m2e][3]. (NB: m2e is included in the Eclipse IDE for Java Developers package for versions equal or greater than 3.7 (Indigo))
 
@@ -24,8 +24,10 @@ After having downloaded and installed the tools and Eclipse plugins listed above
 
 ## ZooKeeper
 
-Although having ZooKeeper running is not required by the unit tests included in the source code (thanks to the [Apache Curator Test Server](http://curator.incubator.apache.org/utilities.html)), at some point you'll may want having it installed on your machine anyway.  
-To do so, you have to download the ZooKeeper distribution from [its website](http://zookeeper.apache.org/releases.html) and follow [this](http://zookeeper.apache.org/doc/trunk/zookeeperStarted.html) brief tutorial to set a basic configuration and start it locally. 
+Although having ZooKeeper running is not required by the unit tests included in the source code (thanks to the [Apache Curator Test Server](http://curator.incubator.apache.org/utilities.html)), at some point you'll want having it installed on your machine anyway.  
+To do so, you have to download the ZooKeeper distribution from [its website](http://zookeeper.apache.org/releases.html) and follow [this](http://zookeeper.apache.org/doc/trunk/zookeeperStarted.html) brief tutorial to set a basic configuration and start it locally.   
+
+Alternately, [Consul](https://www.consul.io/) is also supported as metadata store.
 
 
 ## Configuration setup
