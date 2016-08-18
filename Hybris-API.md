@@ -1,8 +1,7 @@
-In this page is the pseudocode (written in a Python-like syntax) of the main Hybris APIs.  
-For more accurate information we recommend you to have a look at the code.
+Below is the pseudocode (written in a Python-like syntax) of the main Hybris APIs.  
 
-**NB: this is a simplified and outdated representation of the algorithms used in Hybris (e.g. it does not take into account caching, erasure coding, encryption, etc).  
-For more updated and accurate information, please examine the code.**
+**NB: this is a simplified and outdated representation of the algorithms used in Hybris (e.g. it does not take into account caching, erasure coding, encryption, worst case scenarios, etc).  
+For more up-to-date and accurate information, please read the code or the related research paper.**
 
 ### put(key, value)
 ```python
